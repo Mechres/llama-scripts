@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Router mode: exposes the whole $HOME/models folder, model chosen per-request.
+# This is what pi needs to see all your models.
+set -euo pipefail
+
+BIN="$HOME/llama.cpp/build-hip/bin/llama-server"
+MODELS_DIR="$HOME/models"
+PRESET="$HOME/models/models-preset.ini"
+
+exec "$BIN" \
+  --host 0.0.0.0 \
+  --models-dir "$MODELS_DIR" \
+  --models-preset "$PRESET" \
+  --port 8089 \
+  --api-key "sk-local" \
+  -ngl 99
